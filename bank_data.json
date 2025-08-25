@@ -1,0 +1,22 @@
+{
+  "accounts": {
+    "1001": {
+      "account_number": "1001",
+      "account_holder": "Arjun",
+      "account_type": "Savings",
+      "balance": 10000.0,
+      "created_date": "2025-08-24 16:12:43",
+      "transaction_count": 1,
+      "transactions": [
+        {
+          "type": "Initial Deposit",
+          "amount": 10000.0,
+          "balance_after": 10000.0,
+          "timestamp": "2025-08-24 16:12:43",
+          "description": "Account opening deposit"
+        }
+      ]
+    }
+  },
+  "next_account_number": 1002
+}

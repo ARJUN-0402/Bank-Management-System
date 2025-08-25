@@ -1,0 +1,68 @@
+1. Imports
+datetime: For timestamps.
+json: For reading/writing account data.
+os: For file existence checks.
+2. Account Class
+Represents a single bank account.
+
+Attributes:
+
+account_number: Unique identifier for the account.
+account_holder: Name of the account holder.
+balance: Current balance.
+account_type: "Savings" or "Checking".
+transactions: List of transaction dictionaries.
+created_date: Timestamp of account creation.
+Constructor:
+
+Initializes attributes.
+If initial_balance > 0, adds an "Initial Deposit" transaction.
+Methods:
+
+deposit(amount, description): Adds amount to balance, records transaction.
+withdraw(amount, description): Deducts amount if sufficient funds, records transaction.
+get_balance(): Returns current balance.
+get_transaction_history(limit): Returns all or last limit transactions.
+get_account_info(): Returns a summary dictionary of account info.
+__str__(): String representation of the account.
+3. BankManagementSystem Class
+Manages multiple accounts and handles persistence.
+
+Attributes:
+
+accounts: Dictionary mapping account numbers to Account objects.
+data_file: Path to JSON file for data storage.
+next_account_number: Next available account number.
+Constructor:
+
+Initializes attributes.
+Calls load_data() to populate accounts from file.
+Methods:
+
+load_data(): Loads accounts and next account number from JSON file.
+save_data(): Saves all account info and transactions to JSON file.
+create_account(account_holder, initial_balance, account_type): Creates a new account, saves data, returns account number.
+get_account(account_number): Retrieves an account object by number.
+deposit(account_number, amount, description): Deposits money into an account, saves data.
+withdraw(account_number, amount, description): Withdraws money from an account, saves data.
+transfer(from_account_number, to_account_number, amount, description): Transfers money between accounts, saves data.
+get_balance(account_number): Returns balance for an account.
+get_transaction_history(account_number, limit): Returns transaction history for an account.
+list_accounts(): Returns a list of all account info dictionaries.
+close_account(account_number): Deletes an account, saves data.
+4. main() Function
+Console-based menu loop for user interaction.
+
+Features:
+
+Displays menu with options (create, deposit, withdraw, transfer, check balance, transaction history, account info, list accounts, close account, exit).
+Handles user input and calls appropriate methods.
+Validates input and handles errors.
+Persists data after each operation.
+Exits gracefully on user request or keyboard interrupt.
+5. Data Persistence
+All account data and transactions are stored in bank_data.json.
+Data is loaded at startup and saved after each operation.
+6. Error Handling
+Handles invalid input, missing accounts, insufficient funds, and file errors.
+Provides user-friendly error messages.
